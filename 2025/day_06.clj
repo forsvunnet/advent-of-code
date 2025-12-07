@@ -1,5 +1,6 @@
-(ns day-06
-  (:require [clojure.string :as str]))
+(ns day_06
+  (:require [clojure.string :as str]
+            [clojure.pprint :refer [pprint]]))
 
 (defn lines-to-numbers [lines]
   (mapv (fn [line] (mapv parse-long line)) lines))
@@ -33,12 +34,37 @@
        (reduce +)))
 
 
-(println "🧪 Part 1 (Test):" (solve-part-1 "day_06_test.txt"))
-(println "🧪 Part 1 (Real):" (solve-part-1 "day_06_input.txt"))
+;(println "🧪 Part 1 (Test):" (solve-part-1 "day_06_test.txt"))
+;(println "🧪 Part 1 (Real):" (solve-part-1 "day_06_input.txt"))
+
+(defn parse-columns [input]
+  (->> (str/split-lines input)
+       (apply map vector)
+       (partition-by #(every? #{\space} %))
+       (partition 1 2)
+       (mapv first)))
+
+(defn problems->numbers-op [columns]
+  {:op (-> columns
+           first
+           last)
+   :numbers (mapv (fn [column]
+                    (->> (butlast column)
+                         (remove #{\space})
+                         (str/join)
+                         (parse-long)))
+                  columns)})
 
 (defn solve-part-2 [file]
   (->> (slurp file)
-       (parse)))
+       (parse-columns)
+       (mapv problems->numbers-op)
+       (mapv (fn [{:keys [op numbers]}]
+               (case op
+                 \+ (reduce + numbers)
+                 \* (reduce * numbers)
+                 op)))
+       (reduce +)))
 
-;(println "🧪 Part 2 (Test):" (solve-part-2 "day_05_test.txt"))
-;(println "🧪 Part 2 (Real):" (solve-part-2 "day_05_input.txt"))
+(println "🧪 Part 1 (Test):" (solve-part-2 "day_06_test.txt"))
+(println "🧪 Part 2 (Real):" (solve-part-2 "day_06_input.txt"))
