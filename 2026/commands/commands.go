@@ -2,7 +2,7 @@ package commands
 
 import laravel "go.laravel.com"
 
-var All = []laravel.Command{
+var All = append([]laravel.Command{
 	&Inspire{},
-	&Day01{},
-}
+	&MakeDay{},
+}, dayCommands()...)

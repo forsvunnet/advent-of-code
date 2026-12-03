@@ -31,23 +31,27 @@ Do not commit the input files. The puzzle author asks people not to share them. 
 
 `2026/` is a Laravel for Go app (`go.laravel.com`, beta). `2026/AGENTS.md` describes the framework layout. The Go module is named `app`.
 
-Each day is a console command:
+Each day is one file in `days/`:
 
 ```
 2026/
-  commands/
-    commands.go     # registers each day in All
-    day_01.go       # type Day01, command "day:01"
+  days/
+    days.go         # the list of days and the input paths
+    day_01.go       # init adds day 1 to the list, day01 solves it
   inputs/
     day_01_input.txt
     day_01_test.txt
 ```
 
-Add a day:
+A solve function gets the whole input and returns both answers. Each day in the list gets a console command and a row on the web page.
 
-1. Write `commands/day_NN.go` with a `DayNN` type. Copy `day_01.go` as the pattern.
-2. Add `&DayNN{}` to `All` in `commands/commands.go`.
-3. Put the inputs in `inputs/`.
+Add a day from the `2026/` folder:
+
+```bash
+go run . make:day 2
+```
+
+`make:day` writes `days/day_02.go` and empty input files. It never overwrites a file.
 
 Run a day from the `2026/` folder:
 
@@ -56,6 +60,8 @@ go run . day:01
 ```
 
 Add `--test` to use the test input. A day command needs no database.
+
+The web page at `/answers` shows all answers. Start it with `laravel dev`. The web needs Postgres.
 
 Use the standard library and `go.laravel.com` only, unless the user asks for a dependency.
 
