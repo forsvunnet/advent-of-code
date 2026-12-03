@@ -29,26 +29,35 @@ Do not commit the input files. The puzzle author asks people not to share them. 
 
 ## 2026 (Go)
 
-Go allows one `main` package for each folder. Thus each day gets its own folder:
+`2026/` is a Laravel for Go app (`go.laravel.com`, beta). `2026/AGENTS.md` describes the framework layout. The Go module is named `app`.
+
+Each day is a console command:
 
 ```
 2026/
-  go.mod
-  day_01/
-    main.go
+  commands/
+    commands.go     # registers each day in All
+    day_01.go       # type Day01, command "day:01"
+  inputs/
     day_01_input.txt
     day_01_test.txt
 ```
 
-Use one `go.mod` in `2026/` for all days.
+Add a day:
+
+1. Write `commands/day_NN.go` with a `DayNN` type. Copy `day_01.go` as the pattern.
+2. Add `&DayNN{}` to `All` in `commands/commands.go`.
+3. Put the inputs in `inputs/`.
 
 Run a day from the `2026/` folder:
 
 ```bash
-go run ./day_01
+go run . day:01
 ```
 
-Use the standard library only, unless the user asks for a dependency.
+Add `--test` to use the test input. A day command needs no database.
+
+Use the standard library and `go.laravel.com` only, unless the user asks for a dependency.
 
 ## 2025 (Clojure)
 
