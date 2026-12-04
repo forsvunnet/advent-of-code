@@ -1,6 +1,7 @@
 package answers
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"io/fs"
@@ -17,20 +18,29 @@ type result struct {
 	Error string `json:"error"`
 }
 
-type row struct {
-	Day   int    `json:"day"`
-	Test  result `json:"test"`
-	Input result `json:"input"`
+// Index sends the day numbers at once. Each answer is a deferred prop in its own group,
+// so the browser fetches the answers in parallel requests after the page renders.
+func Index(r *web.Request) *web.Response {
+	numbers := []int{}
+	props := inertia.Props{}
+	for _, d := range days.All() {
+		numbers = append(numbers, d.Number)
+		for _, test := range []bool{true, false} {
+			key := propKey(d.Number, test)
+			props[key] = inertia.Defer(func(context.Context) (result, error) { return solve(d, test), nil }, key)
+		}
+	}
+	props["days"] = numbers
+	return inertia.Render("Answers/Index", props)
 }
 
-// Index solves every day on each request.
-// ponytail: a slow day makes the page slow. Cache the answers if that happens.
-func Index(r *web.Request) *web.Response {
-	var rows []row
-	for _, d := range days.All() {
-		rows = append(rows, row{Day: d.Number, Test: solve(d, true), Input: solve(d, false)})
+// propKey is the prop name and the deferred group of one answer, for example day01Test.
+func propKey(number int, test bool) string {
+	kind := "Input"
+	if test {
+		kind = "Test"
 	}
-	return inertia.Render("Answers/Index", inertia.Props{"rows": rows})
+	return fmt.Sprintf("day%02d%s", number, kind)
 }
 
 func solve(d days.Day, test bool) result {
