@@ -27,6 +27,16 @@ Each day has a puzzle input and a test input from the puzzle text.
 
 Do not commit the input files. The puzzle author asks people not to share them. `.gitignore` ignores all `*.txt` files.
 
+## Puzzles and answers
+
+Use the built-in browser for adventofcode.com. The user is signed in there.
+
+- Read the puzzle text at `https://adventofcode.com/2026/day/N`.
+- Copy the puzzle input from `https://adventofcode.com/2026/day/N/input`. Compare the SHA-256 hash of the saved file with the hash of the page text.
+- Submit each answer in the answer field on the puzzle page. Do not ask the user first.
+- Submit an answer only after the examples from the puzzle text pass.
+- Read the result on the page. Commit the part only when the site says the answer is right.
+
 ## 2026 (Go)
 
 `2026/` is a Laravel for Go app (`go.laravel.com`, beta). `2026/AGENTS.md` describes the framework layout. The Go module is named `app`.
@@ -61,7 +71,13 @@ go run . day:01
 
 Add `--test` to use the test input. A day command needs no database.
 
-The web page at `/answers` shows all answers. Start it with `laravel dev`. The web needs Postgres.
+The web page at http://aoc2026.test/answers shows all answers. The web needs Postgres.
+
+The web is always on. A launchd agent, `~/Library/LaunchAgents/com.eivin.aoc2026.plist`, runs `laravel dev` at login and starts it again when it stops. `laravel dev` rebuilds the server when a Go file changes. A Herd proxy sends `aoc2026.test` to port 8000. Do not start `laravel dev` by hand, because port 8000 is in use.
+
+- Read the output: `2026/storage/logs/dev.log`.
+- Restart: `launchctl kickstart -k gui/$(id -u)/com.eivin.aoc2026`.
+- Stop until the next login: `launchctl bootout gui/$(id -u)/com.eivin.aoc2026`.
 
 Use the standard library and `go.laravel.com` only, unless the user asks for a dependency.
 
@@ -71,4 +87,4 @@ The 2025 solutions are finished. Change them only when the user asks.
 
 ## Commits
 
-Commit each part as it is solved. Use short messages, for example `day 6 part 2`.
+Commit and push after each meaningful code change. Each solved part is one such change. Use short messages, for example `day 6 part 2`.
