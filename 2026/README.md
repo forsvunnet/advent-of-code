@@ -1,34 +1,65 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Advent of Code 2026
 
-## About Laravel
+The 2026 solutions, in Go. The app uses [Laravel for Go](https://laravel.com/go/docs). The Go module is named `app`.
 
-Laravel for Go is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+## Layout
 
-- [Simple, fast routing engine](https://laravel.com/go/docs/routing).
-- Expressive [request validation](https://laravel.com/go/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/go/docs/session) and [cache](https://laravel.com/go/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/go/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/go/docs/migrations).
-- [Robust background job processing](https://laravel.com/go/docs/queues).
-- [Concurrent task management](https://laravel.com/go/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/go/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/go/docs/broadcasting).
-- Modern full-stack frontend integration with [Inertia](https://laravel.com/go/docs/inertia).
+Each day is one file in `days/`.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```
+days/
+  days.go         # the list of days and the input paths
+  day_01.go       # init adds day 1 to the list, day01 solves it
+  day_02_test.go  # optional tests for day 2
+inputs/
+  day_01_input.txt
+  day_01_test.txt
+```
 
-## Learning Laravel
+A solve function gets the whole input and returns both answers.
 
-Laravel for Go has extensive and thorough [documentation](https://laravel.com/go/docs), making it a breeze to get started with the framework. If you're new to Laravel for Go, start with the [installation guide](https://laravel.com/go/docs/installation).
+Git does not keep the files in `inputs/`. Put your own puzzle input in `day_NN_input.txt`. Put the example from the puzzle text in `day_NN_test.txt`.
 
-## Code of Conduct
+## Add a day
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Run this from the `2026/` folder:
 
-## Security Vulnerabilities
+```bash
+go run . make:day 6
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+The command writes `days/day_06.go` and empty input files. It never overwrites a file.
 
-## License
+## Run a day
 
-Laravel for Go is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Run this from the `2026/` folder:
+
+```bash
+go run . day:06
+```
+
+Add `--test` to use the test input:
+
+```bash
+go run . day:06 --test
+```
+
+A day command needs no database.
+
+## Tests
+
+```bash
+go test ./...
+```
+
+## Web page
+
+The page at `/answers` shows the answers of all days. The web needs Postgres. Copy `.env.example` to `.env` and set the database values.
+
+Start the web with:
+
+```bash
+laravel dev
+```
+
+`laravel dev` builds the server again when a Go file changes.
