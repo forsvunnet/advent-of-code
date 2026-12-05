@@ -2,6 +2,7 @@ package days
 
 import (
 	"fmt"
+	"math"
 	"strconv"
 	"strings"
 )
@@ -15,23 +16,30 @@ func day05(input string) (any, any, error) {
 	if err != nil {
 		return nil, nil, err
 	}
-	sum := int64(0)
-	for value := range reach(buttons, 3) {
-		sum += value
+	return sum(reach(buttons, 3, math.MaxInt64)), sum(reach(buttons, math.MaxInt, 9999)), nil
+}
+
+func sum(reached map[int64]int) int64 {
+	total := int64(0)
+	for value := range reached {
+		total += value
 	}
-	return sum, nil, nil
+	return total
 }
 
 // reach gives each value the screen can show after at most maxPresses presses,
-// with the fewest presses that reach it.
-func reach(buttons []button, maxPresses int) map[int64]int {
+// with the fewest presses that reach it. A press that would go past maxValue does nothing.
+func reach(buttons []button, maxPresses int, maxValue int64) map[int64]int {
 	reached := map[int64]int{0: 0}
 	current := []int64{0}
-	for presses := 1; presses <= maxPresses; presses++ {
+	for presses := 1; presses <= maxPresses && len(current) > 0; presses++ {
 		var next []int64
 		for _, value := range current {
 			for _, press := range buttons {
 				result := press(value)
+				if result > maxValue {
+					continue
+				}
 				if _, seen := reached[result]; !seen {
 					reached[result] = presses
 					next = append(next, result)
