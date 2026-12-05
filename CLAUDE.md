@@ -11,6 +11,8 @@ Each year has its own folder, for example `2025/`.
 | 2025 | Clojure  |
 | 2026 | Go       |
 
+Before you work on a day, read `AGENTS.md` in the folder of that year, if the folder has one.
+
 The root of the repository holds only what is shared by all years:
 
 - `CLAUDE.md`, the instructions for Claude.
